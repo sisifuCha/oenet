@@ -27,3 +27,8 @@ out.txt
 # Jupyter
 .ipynb_checkpoints/
 *.ipynb
+
+# Documents
+*.pdf
+*.docx
+*.doc

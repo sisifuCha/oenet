@@ -1,58 +1,30 @@
-# OE-Net
+# 面向动态网络安全场景的智能检测算法研究
 
-**OE-Net: An Online Elastic Learning Framework for Evolving Network Intrusion Detection**
+**2025年大学生创新创业训练计划 · 软件工程专项**
 
-## Setup
+北京交通大学软件学院
 
-```bash
-pip install -r requirements.txt
-```
+---
 
-## Data Preparation
+## 项目成员
 
-Download the datasets and place them under `data/raw/`:
+| 成员 | 角色 |
+|------|------|
+| 谢禹阳 | 项目负责人 · 算法设计 |
+| 蔡能恩 | 数据处理 · 实验评估 |
+| 陈毓桥 | 基线复现 · 对比分析 |
 
-- `data/raw/CIC-IDS2018/`
-- `data/raw/TON_IoT/`
-- `data/raw/UNSW-NB15/`
+---
 
-Then implement the `load()` methods in `data/datasets.py` to parse each dataset into
-`(X_stat, X_temp, X_meta, y, timestamps)` arrays sorted in chronological order.
+## 项目简介
 
-## Run OE-Net
+现实网络环境中流量分布持续演化、攻击模式不断涌现，而可用标注样本极为稀缺。传统入侵检测系统依赖离线静态数据集，难以适应这种动态变化。本项目提出 **OE-Net**（Online Elastic Network），一种面向动态网络安全场景的在线弹性学习框架，在单遍、内存受限、无任务边界的条件下实现持续自适应检测。
 
-```bash
-python train.py --config configs/cicids2018.yaml
-python train.py --config configs/ton_iot.yaml
-python train.py --config configs/unsw_nb15.yaml
-```
+核心设计包含四个部分：
 
-## Run Baselines
+- **时空编码器**：融合批内交互图（GAT）、时序描述符（GRU）与流量统计特征（MLP），通过样本自适应门控机制生成统一嵌入表示；
+- **密度引导原型记忆**：以微簇形式在 EMA 锚点特征空间中维护有界原型集合，通过指数衰减淘汰过时模式，支持无原始流量的紧凑回放；
+- **不确定性感知伪标签**：先按置信度预筛选候选样本，再经 MC Dropout 多次前向验证熵值，仅接受双重过滤通过的样本参与训练；
+- **MMD 弹性优化控制器**：根据当前流量与历史原型的分布差异动态调节回放蒸馏权重，根据预测不确定性动态调节伪监督权重，在可塑性与稳定性之间实时权衡。
 
-```bash
-python run_baselines.py --config configs/cicids2018.yaml --baselines ER iCaRL FixMatch SSIL
-```
-
-## Repository Structure
-
-```
-oenet/
-├── configs/            # Per-dataset hyperparameter configs
-├── data/               # Dataset loaders, stream iterator, normalizer
-├── memory/             # Density-guided micro-cluster prototype memory
-├── models/             # Spatio-temporal encoder (graph + GRU + MLP) and OENet
-├── methods/
-│   ├── oenet_trainer.py      # OE-Net online update loop
-│   └── baselines/            # ER, iCaRL, FixMatch, SSIL
-├── utils/              # Metrics (AA/FM/MR), MMD, feature augmentations
-├── train.py            # OE-Net entry point
-└── run_baselines.py    # Baselines entry point
-```
-
-## Metrics
-
-| Metric | Description |
-|--------|-------------|
-| AA | Average Accuracy across all online evaluation checkpoints |
-| FM | Forgetting Measure: average per-class recall drop from peak to final |
-| MR | Minority Recall: macro recall over minority attack classes |
+在 CIC-IDS2018、TON\_IoT、UNSW-NB15 三个基准数据集上，OE-Net 相比最优基线平均准确率提升 2.5–5.7 个百分点，遗忘度降低 3.5–5.7 个百分点。
