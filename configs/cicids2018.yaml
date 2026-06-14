@@ -1,0 +1,44 @@
+dataset: cicids2018
+data_root: ./data/raw/CIC-IDS2018
+
+stream:
+  batch_size: 256
+  label_ratio: 0.05
+  eval_interval: 20000
+  seed: 42
+
+encoder:
+  stat_dim: 68      # 78 numeric cols - 8 temporal - 2 meta (Dst Port, Protocol)
+  temporal_dim: 8   # Flow IAT x4 + Active x4
+  hidden_dim: 128
+  latent_dim: 64
+  gru_layers: 1
+  dropout: 0.3
+
+memory:
+  max_clusters: 500
+  radius: 0.5
+  promote_threshold: 10.0
+  decay_rate: 0.001
+  replay_size: 50
+
+pseudo_label:
+  confidence_threshold: 0.85
+  entropy_threshold: 0.5
+  max_candidates: 32
+  mc_passes: 5
+
+elastic:
+  lambda0_pseudo: 0.5
+  lambda0_replay: 0.5
+  alpha_pseudo: 1.0
+  alpha_replay: 1.0
+  lambda_min: 0.0
+  lambda_max: 2.0
+
+optimizer:
+  lr: 1.0e-4
+  weight_decay: 1.0e-5
+  ema_momentum: 0.999
+
+num_seeds: 5

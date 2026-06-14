@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.idea/
+.vscode/
+*.iml
+
+# Data (too large for git)
+data/raw/
+data/processed/
+
+# Checkpoints and outputs
+checkpoints/
+results/
+*.pt
+*.pth
+*.ckpt
+out.txt
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
